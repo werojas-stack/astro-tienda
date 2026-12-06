@@ -1,0 +1,99 @@
+
+---
+const { categoria, nombre, descripcion, precio, icono, color } = Astro.props;
+---
+
+<article class="card">
+  <div class="card-image" style={`background-color: ${color}`}>
+    <span>{icono}</span>
+  </div>
+
+  <div class="card-content">
+    <span class="categoria">{categoria}</span>
+
+    <h3>{nombre}</h3>
+
+    <p>{descripcion}</p>
+
+    <div class="card-footer">
+      <strong>{precio}</strong>
+      <button type="button">Agregar</button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card-image {
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card-image span {
+    font-size: 95px;
+  }
+
+  .card-content {
+    padding: 14px;
+  }
+
+  .categoria {
+    background: #f5e5c9;
+    color: #93442a;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+  }
+
+  h3 {
+    font-size: 15px;
+    margin: 12px 0 6px;
+    color: #292929;
+  }
+
+  p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    min-height: 40px;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+  }
+
+  .card-footer strong {
+    color: #a94426;
+    font-size: 17px;
+  }
+
+  button {
+    background: #a94426;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 15px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  button:hover {
+    background: #81341e;
+  }
+</style>

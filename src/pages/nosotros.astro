@@ -1,0 +1,86 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout>
+  <section class="nosotros">
+    <h1>Sobre nosotros</h1>
+
+    <p>
+      Somos una tienda dedicada a promover la riqueza artesanal del Ecuador.
+      Ofrecemos productos elaborados por manos ecuatorianas, conservando
+      nuestras tradiciones y cultura.
+    </p>
+
+    <h2>Nuestra misión</h2>
+    <p>
+      Apoyar a los artesanos ecuatorianos y compartir sus creaciones
+      con personas que valoran el trabajo hecho a mano.
+    </p>
+
+    <h2>¿Qué nos caracteriza?</h2>
+
+    <div class="beneficios">
+      <Beneficio
+        icono="🤝"
+        titulo="Apoyo artesanal"
+        descripcion="Apoyamos el trabajo de los artesanos ecuatorianos."
+      />
+
+      <Beneficio
+        icono="🇪🇨"
+        titulo="Identidad ecuatoriana"
+        descripcion="Promovemos nuestras tradiciones y cultura."
+      />
+
+      <Beneficio
+        icono="✨"
+        titulo="Calidad"
+        descripcion="Ofrecemos productos elaborados con dedicación."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nosotros {
+    background: #fffaf3;
+    min-height: 70vh;
+    padding: 50px 30px;
+    text-align: center;
+  }
+
+  h1 {
+    color: #292929;
+    font-size: 32px;
+  }
+
+  h2 {
+    color: #8b6245;
+    margin-top: 35px;
+  }
+
+  p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: 15px auto;
+  }
+
+  .beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 25px auto;
+  }
+
+  @media (max-width: 750px) {
+    .beneficios {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
