@@ -1,0 +1,93 @@
+
+---
+const artesanos = [
+  {
+    nombre: "Taller Manos del Austro",
+    ciudad: "Cuenca",
+    especialidad: "Cerámica artesanal"
+  },
+  {
+    nombre: "Tejidos del Valle",
+    ciudad: "Gualaceo",
+    especialidad: "Tejidos tradicionales"
+  },
+  {
+    nombre: "Arte en Filigrana",
+    ciudad: "Chordeleg",
+    especialidad: "Joyería artesanal"
+  }
+];
+---
+
+<section class="artesanos">
+  <div class="encabezado">
+    <h2>Nuestros artesanos</h2>
+    <p>Conoce a quienes mantienen viva nuestra tradición artesanal.</p>
+  </div>
+
+  <div class="lista-artesanos">
+    {artesanos.map((artesano) => (
+      <article class="tarjeta-artesano">
+        <h3>{artesano.nombre}</h3>
+        <p>
+          <strong>Ciudad:</strong> {artesano.ciudad}
+        </p>
+        <p>
+          <strong>Especialidad:</strong> {artesano.especialidad}
+        </p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .artesanos {
+    padding: 35px 30px;
+    background: #fffaf3;
+  }
+
+  .encabezado {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .encabezado h2 {
+    font-size: 28px;
+    color: #292929;
+  }
+
+  .encabezado p {
+    color: #777;
+    font-size: 14px;
+  }
+
+  .lista-artesanos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .tarjeta-artesano {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e5ddd2;
+  }
+
+  .tarjeta-artesano h3 {
+    color: #292929;
+  }
+
+  .tarjeta-artesano p {
+    color: #777;
+    font-size: 14px;
+  }
+
+  @media (max-width: 750px) {
+    .lista-artesanos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
