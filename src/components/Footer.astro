@@ -1,81 +1,106 @@
 
 <footer class="footer">
   <div class="footer-contenido">
-    <div class="footer-info">
-      <h2>TIENDA AUSTRO</h2>
-      <p>Tu experiencia artesanal comienza aquí.</p>
-      <p>Descubre productos únicos elaborados por artesanos ecuatorianos.</p>
+
+    <div class="footer-marca">
+      <h2><a href="/">TIENDA AUSTRO</a></h2>
+      <p>
+        Descubre la riqueza de la artesanía y cultura de nuestra región.
+      </p>
     </div>
 
-    <div class="footer-enlaces">
+    <div class="footer-columna">
       <h3>Navegación</h3>
       <a href="/">Inicio</a>
       <a href="/productos">Productos</a>
+      <a href="/mapa-sitio">Mapa del sitio</a>
+    </div>
+
+    <div class="footer-columna">
+      <h3>Información</h3>
       <a href="/nosotros">Nosotros</a>
       <a href="/contacto">Contacto</a>
     </div>
 
-    <div class="footer-enlaces">
-      <h3>Información</h3>
-      <a href="/sitemap.xml">Mapa del sitio</a>
-      <a href="/productos">Catálogo</a>
-    </div>
   </div>
 
-  <div class="footer-final">
-    <p>© 2026 Tienda Austro. Todos los derechos reservados.</p>
+  <div class="footer-inferior">
+    <p>© {new Date().getFullYear()} Tienda Austro. Todos los derechos reservados.</p>
   </div>
 </footer>
 
 <style>
   .footer {
     background: #382820;
-    color: white;
+    color: #fff;
     padding: 40px 25px 15px;
     margin-top: 50px;
   }
 
   .footer-contenido {
-    max-width: 1200px;
+    max-width: 1100px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 35px;
   }
 
-  .footer h2 {
-    color: #e9c89b;
+  .footer-marca h2 {
+    margin: 0 0 12px;
+    font-size: 23px;
   }
 
-  .footer h3 {
-    color: #e9c89b;
-    margin-bottom: 15px;
-  }
-
-  .footer p {
-    line-height: 1.6;
-    color: #eee;
-  }
-
-  .footer-enlaces {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .footer-enlaces a {
-    color: white;
+  .footer-marca h2 a {
+    color: #e5a27b;
     text-decoration: none;
   }
 
-  .footer-enlaces a:hover {
-    color: #e9c89b;
+  .footer-marca p {
+    max-width: 330px;
+    line-height: 1.7;
+    color: #e5d8cf;
   }
 
-  .footer-final {
-    text-align: center;
-    border-top: 1px solid #69564b;
-    margin-top: 30px;
+  .footer-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-columna h3 {
+    color: #e5a27b;
+    margin: 0 0 5px;
+  }
+
+  .footer-columna a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-columna a:hover {
+    color: #e5a27b;
+    text-decoration: underline;
+  }
+
+  .footer-inferior {
+    max-width: 1100px;
+    margin: 30px auto 0;
     padding-top: 15px;
+    border-top: 1px solid #665047;
+    text-align: center;
+    color: #e5d8cf;
+    font-size: 13px;
+  }
+
+  @media (max-width: 650px) {
+    .footer-contenido {
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .footer-marca {
+      grid-column: 1 / -1;
+    }
   }
 </style>

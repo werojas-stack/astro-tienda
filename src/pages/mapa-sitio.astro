@@ -1,0 +1,393 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <main class="mapa">
+    <header class="presentacion">
+      <span class="etiqueta">TIENDA AUSTRO</span>
+      <h1>Explora nuestro sitio</h1>
+      <p>
+        Selecciona una sección para descubrir nuestros productos,
+        conocer nuestra historia y encontrar lo que buscas.
+      </p>
+    </header>
+
+    <section class="inicio">
+      <a href="/" class="nodo principal">
+        <span class="icono">⌂</span>
+        <span>
+          <strong>INICIO</strong>
+          <small>Volver a la página principal</small>
+        </span>
+        <span class="flecha">→</span>
+      </a>
+    </section>
+
+    <div class="conector"></div>
+
+    <section class="seccion">
+      <h2>Secciones principales</h2>
+      <p class="descripcion">Navega por las diferentes áreas de nuestra tienda.</p>
+
+      <div class="cuadricula principales">
+        <a href="/productos" class="nodo">
+          <span class="icono">🛍️</span>
+          <strong>Productos</strong>
+          <small>Explora nuestro catálogo</small>
+          <span class="accion">Visitar sección →</span>
+        </a>
+
+        <a href="/nosotros" class="nodo">
+          <span class="icono">🏺</span>
+          <strong>Nosotros</strong>
+          <small>Conoce nuestra historia</small>
+          <span class="accion">Visitar sección →</span>
+        </a>
+
+        <a href="/contacto" class="nodo">
+          <span class="icono">✉️</span>
+          <strong>Contacto</strong>
+          <small>Comunícate con nosotros</small>
+          <span class="accion">Visitar sección →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>Categorías</h2>
+      <p class="descripcion">Selecciona una categoría para descubrir sus productos.</p>
+
+      <div class="cuadricula categorias">
+        <a href="/categoria/sombreros" class="nodo categoria">
+          <span class="icono">👒</span>
+          <strong>Sombreros</strong>
+          <small>Artesanía tradicional</small>
+          <span class="accion">Explorar →</span>
+        </a>
+
+        <a href="/categoria/ceramica" class="nodo categoria">
+          <span class="icono">🏺</span>
+          <strong>Cerámica</strong>
+          <small>Piezas hechas a mano</small>
+          <span class="accion">Explorar →</span>
+        </a>
+
+        <a href="/categoria/joyeria" class="nodo categoria">
+          <span class="icono">💍</span>
+          <strong>Joyería</strong>
+          <small>Detalles artesanales</small>
+          <span class="accion">Explorar →</span>
+        </a>
+
+        <a href="/categoria/textiles" class="nodo categoria">
+          <span class="icono">🧶</span>
+          <strong>Textiles</strong>
+          <small>Tradición y tejido</small>
+          <span class="accion">Explorar →</span>
+        </a>
+
+        <a href="/categoria/accesorios" class="nodo categoria">
+          <span class="icono">👜</span>
+          <strong>Accesorios</strong>
+          <small>Complementos artesanales</small>
+          <span class="accion">Explorar →</span>
+        </a>
+
+        <a href="/categoria/madera" class="nodo categoria">
+          <span class="icono">🪵</span>
+          <strong>Madera</strong>
+          <small>Figuras talladas</small>
+          <span class="accion">Explorar →</span>
+        </a>
+
+        <a href="/categoria/alimentos" class="nodo categoria">
+          <span class="icono">🍫</span>
+          <strong>Alimentos</strong>
+          <small>Sabores artesanales</small>
+          <span class="accion">Explorar →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>Productos destacados del catálogo</h2>
+      <p class="descripcion">Accede directamente a la información de cada producto.</p>
+
+      <div class="cuadricula productos">
+        <a href="/producto/sombrero-paja-toquilla" class="producto">
+          <span>👒</span>
+          <strong>Sombrero de paja toquilla</strong>
+          <small>Ver producto →</small>
+        </a>
+
+        <a href="/producto/jarron-ceramica" class="producto">
+          <span>🏺</span>
+          <strong>Jarrón de cerámica</strong>
+          <small>Ver producto →</small>
+        </a>
+
+        <a href="/producto/aretes-filigrana" class="producto">
+          <span>💍</span>
+          <strong>Aretes de filigrana</strong>
+          <small>Ver producto →</small>
+        </a>
+
+        <a href="/producto/macana-gualaceo" class="producto">
+          <span>🧣</span>
+          <strong>Macana de Gualaceo</strong>
+          <small>Ver producto →</small>
+        </a>
+
+        <a href="/producto/taza-barro" class="producto">
+          <span>☕</span>
+          <strong>Taza de barro</strong>
+          <small>Ver producto →</small>
+        </a>
+
+        <a href="/producto/bolso-paja" class="producto">
+          <span>👜</span>
+          <strong>Bolso de paja</strong>
+          <small>Ver producto →</small>
+        </a>
+
+        <a href="/producto/figura-madera" class="producto">
+          <span>🪵</span>
+          <strong>Figura tallada en madera</strong>
+          <small>Ver producto →</small>
+        </a>
+
+        <a href="/producto/alfombra-artesanal" class="producto">
+          <span>🧶</span>
+          <strong>Alfombra artesanal</strong>
+          <small>Ver producto →</small>
+        </a>
+
+        <a href="/producto/chocolate-artesanal" class="producto">
+          <span>🍫</span>
+          <strong>Chocolate artesanal</strong>
+          <small>Ver producto →</small>
+        </a>
+      </div>
+    </section>
+
+    <div class="volver">
+      <a href="/">← Regresar al inicio</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .mapa {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 25px 65px;
+    color: #382820;
+  }
+
+  .presentacion {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+
+  .etiqueta {
+    color: #a94426;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .presentacion h1 {
+    color: #a94426;
+    font-size: clamp(30px, 5vw, 42px);
+    margin: 12px 0;
+  }
+
+  .presentacion p {
+    color: #74675f;
+    line-height: 1.7;
+    max-width: 620px;
+    margin: auto;
+  }
+
+  .inicio {
+    display: flex;
+    justify-content: center;
+  }
+
+  .principal {
+    background: #a94426 !important;
+    color: white !important;
+    width: min(100%, 390px);
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    text-align: left !important;
+  }
+
+  .principal strong,
+  .principal small {
+    color: white !important;
+  }
+
+  .principal .flecha {
+    margin-left: auto;
+    font-size: 25px;
+  }
+
+  .conector {
+    width: 2px;
+    height: 35px;
+    background: #d9b8a5;
+    margin: auto;
+  }
+
+  .seccion {
+    margin-top: 38px;
+  }
+
+  .seccion h2 {
+    font-size: 25px;
+    color: #8e3d25;
+    margin-bottom: 6px;
+  }
+
+  .descripcion {
+    color: #74675f;
+    margin: 0 0 22px;
+  }
+
+  .cuadricula {
+    display: grid;
+    gap: 18px;
+  }
+
+  .principales {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .categorias {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .productos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nodo,
+  .producto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #e8d8cd;
+    border-radius: 13px;
+    padding: 22px;
+    min-height: 155px;
+    box-shadow: 0 3px 12px rgba(56, 40, 32, 0.06);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+
+  .nodo:hover,
+  .producto:hover {
+    transform: translateY(-5px);
+    border-color: #a94426;
+    box-shadow: 0 9px 22px rgba(56, 40, 32, 0.13);
+  }
+
+  .nodo:focus-visible,
+  .producto:focus-visible,
+  .volver a:focus-visible {
+    outline: 3px solid #a94426;
+    outline-offset: 4px;
+  }
+
+  .icono {
+    font-size: 30px;
+    margin-bottom: 13px;
+  }
+
+  .nodo strong,
+  .producto strong {
+    font-size: 17px;
+    color: #49362d;
+    margin-bottom: 7px;
+  }
+
+  .nodo small,
+  .producto small {
+    color: #776a62;
+    line-height: 1.5;
+  }
+
+  .accion {
+    color: #a94426;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .producto {
+    min-height: 130px;
+  }
+
+  .producto > span {
+    font-size: 25px;
+    margin-bottom: 10px;
+  }
+
+  .producto small {
+    color: #a94426;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  .volver {
+    text-align: center;
+    margin-top: 45px;
+  }
+
+  .volver a {
+    display: inline-block;
+    background: #a94426;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .volver a:hover {
+    background: #84351f;
+  }
+
+  @media (max-width: 850px) {
+    .categorias {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .productos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 550px) {
+    .principales,
+    .categorias,
+    .productos {
+      grid-template-columns: 1fr;
+    }
+
+    .mapa {
+      padding: 30px 17px 45px;
+    }
+
+    .seccion h2 {
+      font-size: 22px;
+    }
+  }
+</style>
