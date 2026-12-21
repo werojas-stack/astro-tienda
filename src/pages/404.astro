@@ -1,0 +1,48 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <main class="error">
+    <h1>404</h1>
+    <h2>¡Página no encontrada!</h2>
+    <p>Lo sentimos, la página que buscas no existe.</p>
+    <a href="/">Volver al inicio</a>
+  </main>
+</Layout>
+
+<style>
+  .error {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+  }
+
+  h1 {
+    font-size: 100px;
+    color: #a94426;
+    margin: 0;
+  }
+
+  h2 {
+    color: #93442a;
+  }
+
+  p {
+    color: #666;
+  }
+
+  a {
+    background: #a94426;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    margin-top: 15px;
+  }
+</style>

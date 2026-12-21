@@ -1,0 +1,107 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { productos } from "../../Data/productos.js";
+
+export function getStaticPaths() {
+  return productos.map((producto) => ({
+    params: { id: String(producto.id) },
+    props: { producto }
+  }));
+}
+
+const { producto } = Astro.props;
+---
+
+<Layout>
+  <Migas
+    pagina="Productos"
+    categoria={producto.categoria}
+    producto={producto.nombre}
+  />
+
+  <main class="detalle">
+    <a href="/productos" class="volver">← Volver al catálogo</a>
+
+    <article class="producto">
+      <div class="imagen" style={`background-color: ${producto.color}`}>
+        <span>{producto.icono}</span>
+      </div>
+
+      <div class="informacion">
+        <span class="categoria">{producto.categoria}</span>
+        <h1>{producto.nombre}</h1>
+        <p>{producto.descripcion}</p>
+        <strong class="precio">{producto.precio}</strong>
+      </div>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .detalle {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  .volver {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #a94426;
+    text-decoration: none;
+  }
+
+  .producto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+  }
+
+  .imagen {
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+  }
+
+  .imagen span {
+    font-size: 130px;
+  }
+
+  .categoria {
+    color: #93442a;
+    background: #f5e5c9;
+    padding: 5px 12px;
+    border-radius: 15px;
+  }
+
+  .informacion h1 {
+    color: #292929;
+    margin-top: 20px;
+  }
+
+  .informacion p {
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .precio {
+    display: block;
+    color: #a94426;
+    font-size: 25px;
+    margin: 20px 0;
+  }
+
+  @media (max-width: 650px) {
+    .producto {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

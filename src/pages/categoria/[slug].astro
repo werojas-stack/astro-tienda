@@ -1,0 +1,88 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import Card from "../../components/card.astro";
+import Migas from "../../components/Migas.astro";
+import { productos } from "../../Data/productos.js";
+
+export function getStaticPaths() {
+  const categorias = [...new Set(productos.map((producto) => producto.categoria))];
+
+  return categorias.map((categoria) => {
+    const slug = categoria
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, "-");
+
+    return {
+      params: { slug },
+      props: {
+        categoria,
+        productosCategoria: productos.filter(
+          (producto) => producto.categoria === categoria
+        )
+      }
+    };
+  });
+}
+
+const { categoria, productosCategoria } = Astro.props;
+---
+
+<Layout>
+  <Migas pagina="Productos" categoria={categoria} />
+
+  <main class="catalogo">
+    <a href="/productos" class="volver">← Volver al catálogo</a>
+
+    <h1>{categoria}</h1>
+    <p>
+      {productosCategoria.length} {productosCategoria.length === 1 ? "producto" : "productos"} en esta categoría
+    </p>
+
+    <div class="productos">
+      {productosCategoria.map((producto) => (
+        <Card
+          id={producto.id}
+          categoria={producto.categoria}
+          nombre={producto.nombre}
+          descripcion={producto.descripcion}
+          precio={producto.precio}
+          icono={producto.icono}
+          color={producto.color}
+        />
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .catalogo {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  h1 {
+    color: #93442a;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 30px;
+  }
+
+  .volver {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #a94426;
+    text-decoration: none;
+  }
+
+  .productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+  }
+</style>

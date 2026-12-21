@@ -1,89 +1,81 @@
 
----
----
-
 <footer class="footer">
-  <div class="footer-content">
-
-    <div class="footer-section">
-      <h2>ASTRO TIENDA</h2>
-      <p>Tu tienda favorita. Calidad y confianza en un solo lugar.</p>
+  <div class="footer-contenido">
+    <div class="footer-info">
+      <h2>TIENDA AUSTRO</h2>
+      <p>Tu experiencia artesanal comienza aquí.</p>
+      <p>Descubre productos únicos elaborados por artesanos ecuatorianos.</p>
     </div>
 
-    <div class="footer-section">
-      <h3>Enlaces</h3>
-      <ul>
-        <li><a href="/">Inicio</a></li>
-        <li><a href="/productos">Productos</a></li>
-        <li><a href="/contacto">Contacto</a></li>
-      </ul>
+    <div class="footer-enlaces">
+      <h3>Navegación</h3>
+      <a href="/">Inicio</a>
+      <a href="/productos">Productos</a>
+      <a href="/nosotros">Nosotros</a>
+      <a href="/contacto">Contacto</a>
     </div>
 
-    <div class="footer-section">
-      <h3>Contacto</h3>
-      <p>Email: contacto@astrotienda.com</p>
-      <p>Teléfono: 099 999 9999</p>
+    <div class="footer-enlaces">
+      <h3>Información</h3>
+      <a href="/sitemap.xml">Mapa del sitio</a>
+      <a href="/productos">Catálogo</a>
     </div>
-
   </div>
 
-  <div class="footer-bottom">
-    <p>© 2026 Astro Tienda. Todos los derechos reservados.</p>
+  <div class="footer-final">
+    <p>© 2026 Tienda Austro. Todos los derechos reservados.</p>
   </div>
 </footer>
 
 <style>
   .footer {
-    background-color: #202020;
+    background: #382820;
     color: white;
-    padding: 40px 50px 20px;
+    padding: 40px 25px 15px;
+    margin-top: 50px;
   }
 
-  .footer-content {
-    display: flex;
-    justify-content: space-between;
-    gap: 30px;
-    flex-wrap: wrap;
+  .footer-contenido {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 35px;
   }
 
-  .footer-section {
-    flex: 1;
-    min-width: 200px;
+  .footer h2 {
+    color: #e9c89b;
   }
 
-  .footer-section h2,
-  .footer-section h3 {
+  .footer h3 {
+    color: #e9c89b;
     margin-bottom: 15px;
   }
 
-  .footer-section p {
-    color: #cccccc;
+  .footer p {
     line-height: 1.6;
+    color: #eee;
   }
 
-  .footer-section ul {
-    list-style: none;
-    padding: 0;
+  .footer-enlaces {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  .footer-section li {
-    margin-bottom: 10px;
-  }
-
-  .footer-section a {
-    color: #cccccc;
+  .footer-enlaces a {
+    color: white;
     text-decoration: none;
   }
 
-  .footer-section a:hover {
-    color: white;
+  .footer-enlaces a:hover {
+    color: #e9c89b;
   }
 
-  .footer-bottom {
+  .footer-final {
     text-align: center;
-    border-top: 1px solid #444;
+    border-top: 1px solid #69564b;
     margin-top: 30px;
-    padding-top: 20px;
-    color: #aaaaaa;
+    padding-top: 15px;
   }
 </style>

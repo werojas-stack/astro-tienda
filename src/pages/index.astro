@@ -1,38 +1,34 @@
-
 ---
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/card.astro";
 import Artesanos from "../components/secciones/Artesanos.astro";
+import Migas from "../components/Migas.astro";
 import { productos } from "../Data/productos.js";
 ---
 
 <Layout>
-  <main class="inicio">
+  <Migas pagina="Inicio" />
 
+  <main class="inicio">
     <section class="bienvenida">
       <div>
         <h1>Bienvenidos a Tienda Austro</h1>
         <p>
-          Descubre la riqueza de la artesanía ecuatoriana
-          y conoce los productos elaborados por manos talentosas.
+          Descubre la riqueza de la artesanía ecuatoriana.
+          Encuentra productos únicos elaborados por manos artesanas
+          de nuestra región.
         </p>
-        <a href="/productos" class="boton">Ver catálogo</a>
-      </div>
-
-      <div class="imagen">
-        Espacio para imagen de Tienda Austro
+        <a href="/productos">Explorar productos</a>
       </div>
     </section>
 
     <section class="destacados">
-      <div class="encabezado">
-        <h2>Productos destacados</h2>
-        <p>Conoce algunos de nuestros productos.</p>
-      </div>
+      <h2>Productos destacados</h2>
 
       <div class="productos">
         {productos.slice(0, 3).map((producto) => (
           <Card
+            id={producto.id}
             categoria={producto.categoria}
             nombre={producto.nombre}
             descripcion={producto.descripcion}
@@ -45,87 +41,51 @@ import { productos } from "../Data/productos.js";
     </section>
 
     <Artesanos />
-
   </main>
 </Layout>
 
 <style>
-  .inicio {
-    background: #fffaf3;
-  }
-
   .bienvenida {
-    padding: 55px 30px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 30px;
-    max-width: 1200px;
-    margin: auto;
+    padding: 70px 25px;
+    text-align: center;
+    background: #f5e5c9;
   }
 
   .bienvenida h1 {
+    color: #93442a;
     font-size: 36px;
-    color: #292929;
   }
 
   .bienvenida p {
-    color: #777;
+    max-width: 650px;
+    margin: 15px auto 25px;
     line-height: 1.6;
   }
 
-  .boton {
+  .bienvenida a {
     display: inline-block;
-    background: #292929;
+    padding: 12px 25px;
+    background: #a94426;
     color: white;
-    padding: 12px 22px;
-    border-radius: 6px;
+    border-radius: 25px;
     text-decoration: none;
-    margin-top: 12px;
-  }
-
-  .imagen {
-    background: #eee3d2;
-    min-height: 220px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #777;
-    border-radius: 10px;
-    text-align: center;
-    padding: 20px;
   }
 
   .destacados {
-    padding: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
   }
 
-  .encabezado {
+  .destacados h2 {
     text-align: center;
-    margin-bottom: 25px;
+    color: #93442a;
+    margin-bottom: 30px;
   }
 
   .productos {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 1200px;
-    margin: auto;
-  }
-
-  @media (max-width: 750px) {
-    .bienvenida {
-      grid-template-columns: 1fr;
-    }
-
-    .productos {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 480px) {
-    .productos {
-      grid-template-columns: 1fr;
-    }
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
   }
 </style>

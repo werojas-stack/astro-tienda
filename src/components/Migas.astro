@@ -1,0 +1,82 @@
+
+---
+interface Props {
+  pagina: string;
+  categoria?: string;
+  producto?: string;
+}
+
+const { pagina, categoria, producto } = Astro.props;
+
+function crearSlug(texto: string) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-");
+}
+---
+
+<nav class="migas" aria-label="Migas de pan">
+  <a href="/">Inicio</a>
+
+  {pagina !== "Inicio" && (
+    <>
+      <span>/</span>
+      {pagina === "Nosotros" || pagina === "Contacto" ? (
+        <span aria-current="page">{pagina}</span>
+      ) : (
+        <a href="/productos">Productos</a>
+      )}
+    </>
+  )}
+
+  {categoria && (
+    <>
+      <span>/</span>
+      {producto ? (
+        <a href={`/categoria/${crearSlug(categoria)}`}>
+          {categoria}
+        </a>
+      ) : (
+        <span aria-current="page">{categoria}</span>
+      )}
+    </>
+  )}
+
+  {producto && (
+    <>
+      <span>/</span>
+      <span aria-current="page">{producto}</span>
+    </>
+  )}
+</nav>
+
+<style>
+  .migas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 30px;
+    font-size: 14px;
+  }
+
+  .migas a {
+    color: #a94426;
+    text-decoration: none;
+  }
+
+  .migas a:hover {
+    text-decoration: underline;
+  }
+
+  .migas span {
+    color: #666;
+  }
+
+  .migas span[aria-current="page"] {
+    color: #292929;
+    font-weight: bold;
+  }
+</style>

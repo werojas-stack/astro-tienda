@@ -1,173 +1,133 @@
-
 ---
 import Layout from "../layouts/Layout.astro";
+import Card from "../components/card.astro";
+import Artesanos from "../components/secciones/Artesanos.astro";
+import Migas from "../components/Migas.astro";
+import { productos } from "../Data/productos.js";
 ---
 
 <Layout>
-  <main class="contacto">
+  <Migas pagina="Contacto" />
 
-    <section class="escribenos">
-      <h2>Escríbenos</h2>
-      <p>¿Tienes alguna consulta? Estamos aquí para ayudarte.</p>
+  <main class="inicio">
 
-      <form>
-        <label for="nombre">Nombre:</label>
-        <input
-          type="text"
-          id="nombre"
-          name="nombre"
-          placeholder="Tu nombre"
-        />
+    <section class="bienvenida">
+      <div>
+        <h1>Bienvenidos a Tienda Austro</h1>
+        <p>
+          Descubre la riqueza de la artesanía ecuatoriana
+          y conoce los productos elaborados por manos talentosas.
+        </p>
+        <a href="/productos" class="boton">Ver catálogo</a>
+      </div>
 
-        <label for="correo">Correo electrónico:</label>
-        <input
-          type="email"
-          id="correo"
-          name="correo"
-          placeholder="Tu correo electrónico"
-        />
-
-        <label for="mensaje">Mensaje:</label>
-        <textarea
-          id="mensaje"
-          name="mensaje"
-          rows="5"
-          placeholder="Escribe tu mensaje"
-        ></textarea>
-
-        <button type="button">Enviar</button>
-      </form>
+      <div class="imagen">
+        Espacio para imagen de Tienda Austro
+      </div>
     </section>
 
-    <section class="preguntas">
-      <h2>Preguntas frecuentes</h2>
+    <section class="destacados">
+      <div class="encabezado">
+        <h2>Productos destacados</h2>
+        <p>Conoce algunos de nuestros productos.</p>
+      </div>
 
-      <article>
-        <h3>¿Cuánto tardan los envíos?</h3>
-        <p>
-          El tiempo de entrega depende del destino.
-          Contáctanos para conocer el plazo de tu pedido.
-        </p>
-      </article>
-
-      <article>
-        <h3>¿Aceptan pagos contra entrega?</h3>
-        <p>
-          Consulta con nosotros la disponibilidad de esta modalidad
-          de pago para tu pedido.
-        </p>
-      </article>
+      <div class="productos">
+        {productos.slice(0, 3).map((producto) => (
+          <Card
+            categoria={producto.categoria}
+            nombre={producto.nombre}
+            descripcion={producto.descripcion}
+            precio={producto.precio}
+            icono={producto.icono}
+            color={producto.color}
+          />
+        ))}
+      </div>
     </section>
 
-    <aside class="informacion">
-      <h2>Información</h2>
-
-      <div>
-        <h3>Horario de atención</h3>
-        <p>Lunes a viernes:</p>
-        <p>09:00 a 18:00</p>
-      </div>
-
-      <div>
-        <h3>Ubicación</h3>
-        <p>Cuenca, Ecuador.</p>
-      </div>
-
-      <div>
-        <h3>Nuestras redes</h3>
-        <p>Instagram</p>
-        <p>TikTok</p>
-        <p>WhatsApp</p>
-      </div>
-    </aside>
+    <Artesanos />
 
   </main>
 </Layout>
 
 <style>
-  .contacto {
+  .inicio {
     background: #fffaf3;
-    padding: 35px;
+  }
+
+  .bienvenida {
+    padding: 55px 30px;
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    grid-template-areas:
-      "escribenos informacion"
-      "preguntas informacion";
-    gap: 25px;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
     max-width: 1200px;
     margin: auto;
   }
 
-  .escribenos {
-    grid-area: escribenos;
-  }
-
-  .preguntas {
-    grid-area: preguntas;
-  }
-
-  .informacion {
-    grid-area: informacion;
-    background: #eee3d2;
-    padding: 25px;
-    border-radius: 10px;
-  }
-
-  .contacto section {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    border: 1px solid #e5ddd2;
-    min-width: 0;
-  }
-
-  .contacto h2 {
+  .bienvenida h1 {
+    font-size: 36px;
     color: #292929;
   }
 
-  .contacto h3 {
-    color: #444;
-  }
-
-  .contacto p {
+  .bienvenida p {
     color: #777;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
-  form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  input,
-  textarea {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-family: inherit;
-  }
-
-  button {
+  .boton {
+    display: inline-block;
     background: #292929;
     color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 12px;
+  }
+
+  .imagen {
+    background: #eee3d2;
+    min-height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777;
+    border-radius: 10px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .destacados {
+    padding: 30px;
+  }
+
+  .encabezado {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
   }
 
   @media (max-width: 750px) {
-    .contacto {
+    .bienvenida {
       grid-template-columns: 1fr;
-      grid-template-areas:
-        "escribenos"
-        "preguntas"
-        "informacion";
-      padding: 20px;
+    }
+
+    .productos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .productos {
+      grid-template-columns: 1fr;
     }
   }
 </style>
