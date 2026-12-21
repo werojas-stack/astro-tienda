@@ -1,16 +1,25 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://astro-tienda-five.vercel.app/</loc>
-  </url>
-  <url>
-    <loc>https://astro-tienda-five.vercel.app/productos</loc>
-  </url>
-  <url>
-    <loc>https://astro-tienda-five.vercel.app/nosotros</loc>
-  </url>
-  <url>
-    <loc>https://astro-tienda-five.vercel.app/contacto</loc>
-  </url>
+  <url><loc>https://astro-tienda-five.vercel.app/</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/productos</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/nosotros</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/contacto</loc></url>
+
+  <url><loc>https://astro-tienda-five.vercel.app/categoria/sombreros</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/categoria/ceramica</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/categoria/joyeria</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/categoria/textiles</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/categoria/accesorios</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/categoria/madera</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/categoria/alimentos</loc></url>
+
+  <url><loc>https://astro-tienda-five.vercel.app/producto/sombrero-paja-toquilla</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/producto/jarron-ceramica</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/producto/aretes-filigrana</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/producto/macana-gualaceo</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/producto/taza-barro</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/producto/bolso-paja</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/producto/figura-madera</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/producto/alfombra-artesanal</loc></url>
+  <url><loc>https://astro-tienda-five.vercel.app/producto/chocolate-artesanal</loc></url>
 </urlset>
